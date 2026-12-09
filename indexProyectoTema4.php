@@ -6,12 +6,6 @@
         <meta name="viewport" content="width=device-width, initial-scale=1.0">
         <title>Ejercicios Tema 4</title>
         <link rel="stylesheet" href="webroot/css/estilos.css">
-        <style>
-            table:first-of-type {
-                margin: 0 auto;
-                width: fit-content;
-            }
-        </style>
     </head>
 
     <body>
@@ -51,9 +45,6 @@
                     </tr>
                 </tbody>
             </table>
-            <br>
-            <br>
-            <br>
             <table>
                 <thead>
                     <tr>

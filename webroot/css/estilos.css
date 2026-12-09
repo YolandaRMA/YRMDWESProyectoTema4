@@ -1,3 +1,13 @@
+:root {
+    --negro: #111111;
+    --blanco: #ffffff;
+    --fondo: #f5f2ee;
+    --beige: #ece7e2;
+    --salmon: #efd0c3;
+    --salmon-suave: #f5e4dc;
+    --gris: #666666;
+    --borde: #e2dcd6;
+}
 
 * {
     box-sizing: border-box;
@@ -7,127 +17,262 @@
 
 body {
     font-family: Arial, Helvetica, sans-serif;
-    background-color: #ffffff;
-    color: #111111;
+    background-color: var(--fondo);
+    color: var(--negro);
     min-height: 100vh;
     display: flex;
     flex-direction: column;
 }
 
 header {
-    background-color: #111827;
-    color: #ffffff;
+    background-color: var(--negro);
+    color: var(--blanco);
     text-align: center;
-    padding: 45px 20px;
+    padding: 35px 20px;
+    font-size: 24px;
 }
+
 header h1 {
-    color: #ffffff;
-    font-size: 30px;
-    font-weight: 400;
+    color: var(--blanco);
+    font-size: 28px;
+    font-weight: 500;
     letter-spacing: 1px;
 }
 
 main {
-    width: 90%;
-    max-width: 1100px;
+    width: 94%;
+    max-width: 1300px;
     margin: 0 auto;
     flex: 1;
-    padding: 60px 0;
+    padding: 30px 0;
+    overflow-x: auto;
 }
 
 table {
     width: 100%;
-    border-collapse: collapse;
-    background-color: #ffffff;
+    border-collapse: separate;
+    border-spacing: 0;
+    background-color: var(--blanco);
+    border: 1px solid var(--borde);
+    border-radius: 10px;
+    overflow: hidden;
 }
 
 th {
-    background-color: #111827;
-    color: #ffffff;
-    padding: 16px;
+    background-color: var(--negro);
+    color: var(--blanco);
+    padding: 15px 12px;
     text-align: left;
     font-size: 14px;
-    font-weight: 400;
+    font-weight: 500;
     letter-spacing: 0.5px;
 }
 
 td {
-    padding: 18px 16px;
-    border-bottom: 1px solid #dddddd;
+    padding: 10px 12px;
+    border-bottom: 1px solid var(--borde);
     font-size: 14px;
+    line-height: 1.5;
 }
 
-tr:hover {
-    background-color: #f7f7f7;
+tbody tr:nth-child(even) {
+    background-color: #faf8f6;
 }
 
-td:first-child {
-    width: 60px;
+tbody tr:hover {
+    background-color: var(--salmon-suave);
+    transition: background-color 0.2s ease;
+}
+
+tbody tr:last-child td {
+    border-bottom: none;
+}
+
+main > table:first-of-type:not(:last-of-type) {
+    width: 100%;
+    max-width: 550px;
+    margin: 0 auto 30px;
+}
+
+main > table:first-of-type:not(:last-of-type) th:first-child,
+main > table:first-of-type:not(:last-of-type) td:first-child {
+    width: 65%;
+    text-align: left;
+    padding-left: 20px;
+}
+
+main > table:first-of-type:not(:last-of-type) th:last-child,
+main > table:first-of-type:not(:last-of-type) td:last-child {
     text-align: center;
 }
 
-td:nth-child(3),
-td:nth-child(4) {
-    width: 150px;
+main > br {
+    display: none;
+}
+
+main > table:not(:first-of-type):last-of-type {
+    width: 100%;
+}
+
+main > table:not(:first-of-type):last-of-type th:first-child,
+main > table:not(:first-of-type):last-of-type td:first-child {
+    width: 55px;
+    text-align: center;
+}
+
+main > table:not(:first-of-type):last-of-type td:first-child {
+    color: var(--gris);
+    font-weight: bold;
+    border-right: 1px solid var(--borde);
+}
+
+main > table:not(:first-of-type):last-of-type th:nth-child(n+3),
+main > table:not(:first-of-type):last-of-type td:nth-child(n+3) {
+    width: 120px;
     text-align: center;
 }
 
 table a {
-    color: #111111;
+    display: inline-block;
+    min-width: 80px;
+    padding: 7px 12px;
+    background-color: var(--blanco);
+    color: var(--negro);
+    border: 1px solid #bcb4ac;
+    border-radius: 5px;
     text-decoration: none;
-    border-bottom: 1px solid #111111;
+    text-align: center;
+    font-size: 13px;
+    transition: background-color 0.2s ease,
+                color 0.2s ease,
+                border-color 0.2s ease;
 }
 
 table a:hover {
-    color: #666666;
-    border-color: #666666;
+    background-color: var(--salmon);
+    color: var(--negro);
+    border-color: var(--salmon);
 }
+
+main > table:not(:first-of-type):last-of-type td:nth-child(3) a,
+main > table:not(:first-of-type):last-of-type td:nth-child(5) a {
+    background-color: var(--negro);
+    color: var(--blanco);
+    border-color: var(--negro);
+}
+
+main > table:not(:first-of-type):last-of-type td:nth-child(3) a:hover,
+main > table:not(:first-of-type):last-of-type td:nth-child(5) a:hover {
+    background-color: var(--salmon);
+    color: var(--negro);
+    border-color: var(--salmon);
+}
+
+main table a[href=""] {
+    background-color: #e5e5e5 !important;
+    color: #999999 !important;
+    border-color: #dddddd !important;
+    pointer-events: none;
+}
+
+table a:focus-visible {
+    outline: 2px solid var(--negro);
+    outline-offset: 3px;
+}
+
 footer {
-    background-color: #111827;
-    color: #ffffff;
-    padding: 30px 20px;
+    background-color: var(--negro);
+    color: var(--blanco);
+    padding: 25px 20px;
     text-align: center;
-    margin-top: 30px;
+    margin-top: auto;
 }
 
 footer a {
-    color: #ffffff;
+    color: var(--blanco);
     text-decoration: none;
     font-size: 14px;
+    transition: color 0.2s ease;
+}
+
+footer > p a {
+    display: inline-block;
+    padding: 8px 25px;
+    border: 1px solid #555555;
+    border-radius: 5px;
+    transition: background-color 0.2s ease,
+                color 0.2s ease;
+}
+
+footer > p a:hover {
+    background-color: var(--salmon);
+    color: var(--negro);
 }
 
 footer a:hover {
-    color: #d1d5db;
+    color: var(--salmon);
 }
 
 .footer-text {
     margin-top: 15px;
 }
+
 .footer-text p {
     font-size: 13px;
-    color: #d1d5db;
+    color: #cccccc;
+    line-height: 1.8;
 }
+
+.footer-text p a {
+    margin-left: 5px;
+    font-weight: 500;
+}
+
 .footer-text time {
     display: block;
     margin-top: 5px;
     font-size: 12px;
-    color: #9ca3af;
+    color: #aaaaaa;
 }
 
-/* DISEÑO PARA MÓVILES */
 @media (max-width: 700px) {
 
+    header {
+        padding: 25px 15px;
+        font-size: 20px;
+    }
+
     header h1 {
-        font-size: 24px;
+        font-size: 22px;
     }
+
     main {
-        width: 95%;
-        padding: 30px 0;
+        width: 96%;
+        padding: 20px 0;
     }
-    .Ut {
-        padding: 25px 20px;
+
+    th,
+    td {
+        padding: 10px 8px;
+        font-size: 12px;
     }
-    .Ut li {
-        font-size: 14px;
+
+    main > table:not(:first-of-type):last-of-type {
+        min-width: 650px;
+    }
+
+    main > table:not(:first-of-type):last-of-type th:nth-child(n+3),
+    main > table:not(:first-of-type):last-of-type td:nth-child(n+3) {
+        width: 85px;
+    }
+
+    table a {
+        min-width: 0;
+        padding: 6px 8px;
+        font-size: 11px;
+    }
+
+    footer {
+        padding: 20px 15px;
     }
 }
